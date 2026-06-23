@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DecodeLabs - Rule-Based AI Chatbot Dashboard</title>
+    <meta name="description" content="An interactive showcase of Project 1: Rule-Based AI Chatbot for DecodeLabs. Explores O(1) algorithmic efficiency vs standard if-elif ladders.">
+    <!-- Google Fonts: Outfit (headings) & Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="glow-bg"></div>
+    <div class="glow-bg-2"></div>
+    
+    <main class="app-container">
+        <!-- Sidebar detailing Project Metrics and Concept -->
+        <aside class="sidebar" id="info-sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-microchip brand-icon"></i>
+                <div class="brand-text">
+                    <h1>DecodeLabs</h1>
+                    <span>AI Engineering Intern</span>
+                </div>
+            </div>
+            
+            <div class="project-info">
+                <h3>Project 1 Overview</h3>
+                <p>Deterministic Rule-Based Chatbot demonstrating fundamental control flow, user input sanitization, and dictionary data structures.</p>
+            </div>
+            
+            <div class="metrics-container">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-title">Search Complexity</span>
+                        <span class="metric-badge complexity-o1">O(1) Constant</span>
+                    </div>
+                    <div class="metric-progress-bar">
+                        <div class="metric-progress o1-progress"></div>
+                    </div>
+                    <p class="metric-desc">Direct dictionary key lookup. Execution time remains constant regardless of dictionary size.</p>
+                </div>
+                
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <span class="metric-title">If-Elif Complexity</span>
+                        <span class="metric-badge complexity-on">O(n) Linear</span>
+                    </div>
+                    <div class="metric-progress-bar">
+                        <div class="metric-progress on-progress"></div>
+                    </div>
+                    <p class="metric-desc">Linear conditional scan. Performance degrades proportionally to the number of rules.</p>
+                </div>
+            </div>
+            
+            <div class="architecture-flow">
+                <h3>IPO Model Flow</h3>
+                <ul class="flow-list">
+                    <li>
+                        <span class="flow-step">I</span>
+                        <div class="flow-content">
+                            <strong>Input</strong>
+                            <span>User query entry & normalization (.strip().lower())</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="flow-step">P</span>
+                        <div class="flow-content">
+                            <strong>Process</strong>
+                            <span>Direct dictionary lookup with `.get()` & fallback handler</span>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="flow-step">O</span>
+                        <div class="flow-content">
+                            <strong>Output</strong>
+                            <span>System response presentation with typing delay simulation</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-footer">
+                <span>Batch: 2026</span>
+                <span class="status-online"><span class="pulse-dot"></span> System Connected</span>
+            </div>
+        </aside>
+        
+        <!-- Main Chat Area -->
+        <section class="chat-container">
+            <header class="chat-header">
+                <div class="chatbot-profile">
+                    <div class="avatar">
+                        <i class="fa-solid fa-robot"></i>
+                        <span class="online-indicator"></span>
+                    </div>
+                    <div class="profile-info">
+                        <h2>DecodeBot v1.0</h2>
+                        <span class="status-text">Rule-Based Guardrails Active</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="header-btn" id="clear-chat-btn" title="Clear Chat History">
+                        <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                    <button class="header-btn" id="toggle-sidebar-btn" title="Toggle Information Sidebar">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Chat Logs Container -->
+            <div class="chat-messages" id="chat-messages-container">
+                <!-- Welcome messages will be populated dynamically -->
+            </div>
+            
+            <!-- Typing Indicator (Hidden by Default) -->
+            <div class="typing-indicator" id="typing-indicator">
+                <div class="indicator-dot"></div>
+                <div class="indicator-dot"></div>
+                <div class="indicator-dot"></div>
+            </div>
+            
+            <!-- Input Bar -->
+            <footer class="chat-input-area">
+                <form id="chat-form" class="chat-form">
+                    <input 
+                        type="text" 
+                        id="user-input" 
+                        placeholder="Type a command (e.g. 'hello', 'decodelabs', 'help')..." 
+                        autocomplete="off" 
+                        required
+                    >
+                    <button type="submit" id="send-btn" class="send-btn">
+                        <span>Send</span>
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </footer>
+        </section>
+    </main>
+    
+    <!-- Script -->
+    <script src="app.js"></script>
+</body>
+</html>
