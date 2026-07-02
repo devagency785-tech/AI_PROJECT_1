@@ -26,8 +26,8 @@ Both the Python CLI and the web dashboard are structured using the strict **IPO 
 
 ```mermaid
 graph LR
-    I[Input Normalization] --> P[O(1) Hash Map Process]
-    P --> O[Dynamic Output Delivery]
+    I["Input Normalization"] --> P["O(1) Hash Map Process"]
+    P --> O["Dynamic Output Delivery"]
     
     style I fill:#0f172a,stroke:#3b82f6,color:#fff
     style P fill:#0f172a,stroke:#10b981,color:#fff
