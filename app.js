@@ -119,19 +119,19 @@ function appendMessage(sender, text) {
     
     if (sender === "bot") {
         msgRow.innerHTML = `
-            <div class="msg-avatar">
-                <i class="fa-solid fa-robot"></i>
+            <div class="msg-icon">
+                <i class="fa-solid fa-terminal"></i>
             </div>
             <div class="msg-bubble">
                 ${text}
-                <span class="msg-timestamp">${time}</span>
+                <span class="msg-time">${time}</span>
             </div>
         `;
     } else {
         msgRow.innerHTML = `
             <div class="msg-bubble">
                 ${escapeHTML(text)}
-                <span class="msg-timestamp">${time}</span>
+                <span class="msg-time">${time}</span>
             </div>
         `;
     }
